@@ -1,0 +1,5 @@
+# سيب المفتاح فارغًا هنا، واستخدم متغير UNISMART_AI_API_KEY للمفتاح المحلي.
+ai.apiKey=
+ai.provider=gemini
+ai.endpoint=https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent
+ai.model=gemini-2.5-flash

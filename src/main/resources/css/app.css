@@ -1,0 +1,1014 @@
+.root {
+    -fx-primary: #5549d6;
+    -fx-primary-strong: #4438bd;
+    -fx-primary-soft: #eeedff;
+    -fx-secondary: #138f87;
+    -fx-secondary-soft: #e3f5f2;
+    -fx-accent: #eea34f;
+    -fx-background: #f5f6fc;
+    -fx-surface: #ffffff;
+    -fx-surface-raised: #fbfbff;
+    -fx-border: #e4e6f0;
+    -fx-text: #252741;
+    -fx-muted: #777b96;
+    -fx-success: #17865e;
+    -fx-success-soft: #e4f5ec;
+    -fx-warning: #b87918;
+    -fx-warning-soft: #fff3da;
+    -fx-danger: #c64055;
+    -fx-danger-soft: #fde9ec;
+    -fx-info: #387bb9;
+    -fx-info-soft: #e8f2fc;
+    -fx-font-family: "Noto Sans Arabic", "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-base: -fx-surface;
+    -fx-background-color: -fx-background;
+    -fx-control-inner-background: -fx-surface;
+    -fx-text-fill: -fx-text;
+}
+
+.label {
+    -fx-text-fill: -fx-text;
+}
+
+.page-background, .app-shell, .assistant-page, .dashboard-page, .login-root, .splash-root {
+    -fx-background-color: -fx-background;
+}
+
+.page-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -fx-text;
+}
+
+.section-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -fx-text;
+}
+
+.muted-text, .chat-message-time {
+    -fx-text-fill: -fx-muted;
+}
+
+.error-text, .login-error {
+    -fx-text-fill: -fx-danger;
+}
+
+.ui-icon {
+    -fx-fill: -fx-primary;
+}
+
+.button, .toggle-button {
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 10px;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 10px;
+    -fx-padding: 9px 14px;
+    -fx-text-fill: -fx-text;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.button:hover, .toggle-button:hover {
+    -fx-background-color: -fx-primary-soft;
+    -fx-border-color: -fx-primary;
+}
+
+.button:pressed, .toggle-button:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.button:focused, .toggle-button:focused {
+    -fx-border-color: -fx-primary;
+    -fx-border-width: 1.5px;
+}
+
+.button:disabled, .toggle-button:disabled {
+    -fx-opacity: 0.55;
+}
+
+.primary-button {
+    -fx-background-color: -fx-primary;
+    -fx-border-color: -fx-primary;
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+}
+
+.primary-button:hover {
+    -fx-background-color: -fx-primary-strong;
+    -fx-border-color: -fx-primary-strong;
+}
+
+.primary-button .ui-icon, .danger-button .ui-icon {
+    -fx-fill: white;
+}
+
+.secondary-button {
+    -fx-background-color: -fx-primary-soft;
+    -fx-border-color: transparent;
+    -fx-text-fill: -fx-primary-strong;
+}
+
+.danger-button {
+    -fx-background-color: -fx-danger;
+    -fx-border-color: -fx-danger;
+    -fx-text-fill: white;
+}
+
+.text-field, .password-field, .combo-box, .date-picker, .choice-box {
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 9px;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 9px;
+    -fx-padding: 9px 11px;
+    -fx-text-fill: -fx-text;
+    -fx-prompt-text-fill: -fx-muted;
+    -fx-highlight-fill: -fx-primary-soft;
+    -fx-highlight-text-fill: -fx-text;
+}
+
+.text-field:focused, .password-field:focused, .combo-box:focused,
+.date-picker:focused, .choice-box:focused {
+    -fx-border-color: -fx-primary;
+    -fx-border-width: 1.5px;
+    -fx-effect: dropshadow(gaussian, rgba(85, 73, 214, 0.14), 10, 0.12, 0, 2);
+}
+
+.combo-box-popup .list-view, .choice-box .context-menu {
+    -fx-background-color: -fx-surface;
+    -fx-border-color: -fx-border;
+}
+
+.list-cell, .combo-box .list-cell {
+    -fx-background-color: -fx-surface;
+    -fx-text-fill: -fx-text;
+}
+
+.list-cell:hover, .list-cell:selected {
+    -fx-background-color: -fx-primary-soft;
+    -fx-text-fill: -fx-primary-strong;
+}
+
+.login-root {
+    -fx-padding: 28px;
+}
+
+.login-brand-panel {
+    -fx-background-color: linear-gradient(to bottom right, -fx-primary-strong 0%, -fx-primary 58%, -fx-secondary 100%);
+    -fx-background-radius: 22px 0 0 22px;
+    -fx-padding: 48px;
+}
+
+.login-brand-panel .label {
+    -fx-text-fill: white;
+}
+
+.brand-mark {
+    -fx-background-color: rgba(255,255,255,0.16);
+    -fx-background-radius: 18px;
+    -fx-padding: 15px;
+}
+
+.brand-mark .ui-icon {
+    -fx-fill: white;
+}
+
+.brand-wordmark {
+    -fx-font-size: 27px;
+    -fx-font-weight: 800;
+}
+
+.brand-headline {
+    -fx-font-size: 30px;
+    -fx-font-weight: 700;
+    -fx-line-spacing: 8px;
+}
+
+.brand-description {
+    -fx-font-size: 14px;
+    -fx-text-fill: rgba(255,255,255,0.82);
+}
+
+.brand-feature {
+    -fx-background-color: rgba(255,255,255,0.12);
+    -fx-background-radius: 12px;
+    -fx-padding: 11px 14px;
+}
+
+.brand-orb {
+    -fx-background-color: rgba(255,255,255,0.08);
+    -fx-background-radius: 100px;
+}
+
+.login-content {
+    -fx-background-color: -fx-background;
+    -fx-background-radius: 0 22px 22px 0;
+    -fx-alignment: center;
+    -fx-padding: 34px 46px;
+}
+
+.login-card {
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 18px;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 18px;
+    -fx-effect: dropshadow(gaussian, rgba(34, 39, 78, 0.10), 24, 0.12, 0, 8);
+    -fx-padding: 30px;
+}
+
+.login-heading {
+    -fx-font-size: 24px;
+    -fx-font-weight: 700;
+}
+
+.login-subtitle {
+    -fx-text-fill: -fx-muted;
+    -fx-font-size: 13px;
+}
+
+.login-field-label {
+    -fx-font-weight: 600;
+}
+
+.login-input-row {
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 9px;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 9px;
+    -fx-alignment: center;
+    -fx-padding: 0 8px;
+}
+
+.login-input-row .text-field, .login-input-row .password-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-effect: none;
+}
+
+.login-input-row .ui-icon {
+    -fx-fill: -fx-muted;
+}
+
+.reveal-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 7px;
+}
+
+.login-input-row.input-focused {
+    -fx-border-color: -fx-primary;
+}
+
+.login-input-icon {
+    -fx-fill: -fx-muted;
+}
+
+.login-role-button {
+    -fx-background-color: -fx-surface-raised;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 9px 7px;
+    -fx-font-size: 11px;
+}
+
+.login-role-button:selected {
+    -fx-background-color: -fx-primary-soft;
+    -fx-border-color: -fx-primary;
+    -fx-text-fill: -fx-primary-strong;
+}
+
+.login-role-button:selected .ui-icon {
+    -fx-fill: -fx-primary;
+}
+
+.login-submit {
+    -fx-padding: 13px 18px;
+    -fx-font-size: 14px;
+}
+
+.login-hint {
+    -fx-background-color: -fx-info-soft;
+    -fx-background-radius: 9px;
+    -fx-padding: 10px;
+    -fx-text-fill: -fx-info;
+    -fx-font-size: 11px;
+}
+
+.stat-card, .announcement-card, .chat-bubble {
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 14px;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(34, 39, 78, 0.07), 16, 0.10, 0, 4);
+}
+
+.stat-card {
+    -fx-padding: 18px;
+}
+
+.stat-number {
+    -fx-font-size: 28px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -fx-primary;
+}
+
+.app-shell {
+    -fx-background-color: -fx-background;
+}
+
+.app-header {
+    -fx-background-color: -fx-surface;
+    -fx-border-color: transparent transparent -fx-border transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-alignment: center-left;
+    -fx-padding: 10px 18px;
+}
+
+.header-identity {
+    -fx-font-weight: 700;
+}
+
+.navigation {
+    -fx-background-color: -fx-surface;
+    -fx-border-color: transparent -fx-border transparent transparent;
+    -fx-border-width: 0 1px 0 0;
+    -fx-padding: 16px 12px;
+}
+
+.navigation .button {
+    -fx-alignment: center-right;
+    -fx-max-width: infinity;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -fx-muted;
+    -fx-padding: 11px 12px;
+}
+
+.navigation .button:hover {
+    -fx-background-color: -fx-primary-soft;
+    -fx-text-fill: -fx-primary-strong;
+}
+
+.navigation .button.active {
+    -fx-background-color: -fx-primary-soft;
+    -fx-text-fill: -fx-primary-strong;
+    -fx-border-color: transparent -fx-primary transparent transparent;
+    -fx-border-width: 0 3px 0 0;
+}
+
+.navigation .ui-icon {
+    -fx-fill: -fx-muted;
+}
+
+.navigation .button.active .ui-icon,
+.navigation .button:hover .ui-icon {
+    -fx-fill: -fx-primary;
+}
+
+.nav-section-title {
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -fx-muted;
+    -fx-padding: 13px 10px 4px 10px;
+}
+
+.header-page-identity {
+    -fx-alignment: center-right;
+}
+
+.header-page-identity .page-title {
+    -fx-font-size: 18px;
+}
+
+.header-button {
+    -fx-padding: 8px 10px;
+    -fx-font-size: 11px;
+}
+
+.icon-button {
+    -fx-padding: 9px;
+    -fx-min-width: 38px;
+    -fx-min-height: 38px;
+    -fx-alignment: center;
+}
+
+.theme-switch {
+    -fx-padding: 8px 11px;
+    -fx-background-color: -fx-surface-raised;
+}
+
+.theme-switch:selected {
+    -fx-background-color: -fx-primary-soft;
+    -fx-border-color: -fx-primary;
+    -fx-text-fill: -fx-primary-strong;
+}
+
+.account-menu {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 2px;
+}
+
+.account-menu > .arrow-button {
+    -fx-padding: 0 3px 0 0;
+}
+
+.account-menu > .arrow-button > .arrow {
+    -fx-background-color: -fx-muted;
+}
+
+.user-avatar {
+    -fx-background-color: -fx-primary-soft;
+    -fx-background-radius: 100px;
+    -fx-min-width: 38px;
+    -fx-min-height: 38px;
+    -fx-max-width: 38px;
+    -fx-max-height: 38px;
+}
+
+.user-avatar-text {
+    -fx-text-fill: -fx-primary-strong;
+    -fx-font-weight: 700;
+    -fx-font-size: 15px;
+}
+
+.navigation-scroll, .navigation-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.navigation-scroll {
+    -fx-background: -fx-surface;
+    -fx-padding: 0;
+}
+
+.nav-brand {
+    -fx-padding: 6px 6px 16px 6px;
+}
+
+.nav-brand-name {
+    -fx-font-size: 18px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -fx-primary;
+}
+
+.nav-collapse-button {
+    -fx-padding: 7px;
+    -fx-min-width: 34px;
+    -fx-min-height: 34px;
+}
+
+.navigation-button {
+    -fx-alignment: center-right;
+    -fx-max-width: infinity;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -fx-muted;
+    -fx-padding: 11px 12px;
+}
+
+.navigation-button .ui-icon {
+    -fx-fill: -fx-muted;
+}
+
+.navigation-button.active {
+    -fx-background-color: -fx-primary-soft;
+    -fx-text-fill: -fx-primary-strong;
+    -fx-border-color: transparent -fx-primary transparent transparent;
+    -fx-border-width: 0 3px 0 0;
+}
+
+.navigation-button.active .ui-icon {
+    -fx-fill: -fx-primary;
+}
+
+.splash-root {
+    -fx-alignment: center;
+}
+
+.splash-card {
+    -fx-alignment: center;
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 20px;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(34, 39, 78, 0.10), 24, 0.12, 0, 8);
+}
+
+.splash-mark {
+    -fx-background-color: -fx-primary;
+}
+
+.empty-state {
+    -fx-alignment: center;
+    -fx-padding: 32px;
+}
+
+.empty-state .ui-icon {
+    -fx-fill: -fx-primary;
+}
+
+.empty-state-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+}
+
+.form-field {
+    -fx-padding: 5px;
+}
+
+.form-field .label {
+    -fx-font-weight: 600;
+}
+
+.login-error {
+    -fx-background-color: -fx-danger-soft;
+    -fx-background-radius: 8px;
+    -fx-padding: 9px 11px;
+    -fx-font-size: 12px;
+}
+
+.student-portal {
+    -fx-background-color: -fx-background;
+}
+
+.student-header {
+    -fx-background-color: -fx-surface;
+    -fx-border-color: transparent transparent -fx-border transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.student-brand {
+    -fx-font-size: 19px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -fx-secondary;
+}
+
+.student-brand-caption {
+    -fx-font-size: 10px;
+    -fx-text-fill: -fx-muted;
+}
+
+.student-header-icon {
+    -fx-background-color: -fx-surface-raised;
+}
+
+.student-content-scroll, .student-content-scroll > .viewport {
+    -fx-background-color: -fx-background;
+    -fx-border-color: transparent;
+}
+
+.student-loading {
+    -fx-alignment: center;
+    -fx-padding: 28px;
+}
+
+.student-dashboard, .student-section-page {
+    -fx-padding: 4px;
+}
+
+.student-hero {
+    -fx-background-color: linear-gradient(to bottom right, derive(-fx-secondary, -18%), -fx-secondary);
+    -fx-background-radius: 18px;
+    -fx-padding: 22px;
+    -fx-effect: dropshadow(gaussian, rgba(20, 90, 83, 0.18), 18, 0.12, 0, 6);
+}
+
+.student-hero .label {
+    -fx-text-fill: white;
+}
+
+.student-hero-eyebrow, .student-hero-detail {
+    -fx-font-size: 12px;
+}
+
+.student-hero-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: 800;
+}
+
+.student-hero-action {
+    -fx-background-color: white;
+    -fx-border-color: rgba(255,255,255,0.6);
+    -fx-text-fill: derive(-fx-secondary, -20%);
+}
+
+.student-hero-action .ui-icon {
+    -fx-fill: derive(-fx-secondary, -20%);
+}
+
+.student-statistics {
+    -fx-alignment: center-right;
+}
+
+.student-stat-card {
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 14px;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 14px;
+    -fx-padding: 14px;
+    -fx-min-width: 145px;
+    -fx-pref-width: 180px;
+    -fx-effect: dropshadow(gaussian, rgba(34, 39, 78, 0.06), 12, 0.08, 0, 3);
+}
+
+.student-stat-card .ui-icon {
+    -fx-fill: -fx-secondary;
+}
+
+.student-stat-value {
+    -fx-font-size: 20px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -fx-primary;
+}
+
+.student-dashboard-tile, .student-service-tile {
+    -fx-background-color: -fx-surface;
+    -fx-border-color: -fx-border;
+    -fx-background-radius: 13px;
+    -fx-border-radius: 13px;
+    -fx-padding: 14px;
+}
+
+.student-dashboard-tile:hover, .student-service-tile:hover {
+    -fx-background-color: -fx-secondary-soft;
+    -fx-border-color: -fx-secondary;
+}
+
+.student-dashboard-tile .ui-icon, .student-service-tile .ui-icon {
+    -fx-fill: -fx-secondary;
+}
+
+.student-notice-card {
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 11px;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 11px;
+    -fx-padding: 12px;
+}
+
+.student-bottom-navigation {
+    -fx-background-color: -fx-surface;
+    -fx-border-color: -fx-border transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+    -fx-padding: 7px 10px;
+}
+
+.student-nav-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 7px 12px;
+    -fx-min-width: 60px;
+    -fx-pref-width: 76px;
+    -fx-text-fill: -fx-muted;
+}
+
+.student-nav-button .label {
+    -fx-font-size: 10px;
+    -fx-text-fill: -fx-muted;
+}
+
+.student-nav-button .ui-icon {
+    -fx-fill: -fx-muted;
+}
+
+.student-nav-button.active {
+    -fx-background-color: -fx-secondary-soft;
+    -fx-background-radius: 12px;
+}
+
+.student-nav-button.active .label {
+    -fx-text-fill: -fx-secondary;
+}
+
+.student-nav-button.active .ui-icon {
+    -fx-fill: -fx-secondary;
+}
+
+.student-profile-button {
+    -fx-background-color: -fx-primary-soft;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-text-fill: -fx-primary-strong;
+    -fx-font-weight: 700;
+}
+
+.student-service-sheet {
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 20px 20px 0 0;
+    -fx-padding: 12px 18px 18px 18px;
+    -fx-effect: dropshadow(gaussian, rgba(20, 25, 40, 0.22), 24, 0.15, 0, -4);
+}
+
+.student-sheet-footer {
+    -fx-padding: 7px 0 0 0;
+}
+
+.student-language-chip {
+    -fx-background-color: -fx-secondary-soft;
+    -fx-background-radius: 100px;
+    -fx-padding: 8px 14px;
+    -fx-text-fill: -fx-secondary;
+    -fx-font-weight: 700;
+}
+
+.student-sheet-handle {
+    -fx-background-color: -fx-border;
+    -fx-background-radius: 8px;
+    -fx-min-width: 42px;
+    -fx-max-width: 42px;
+    -fx-min-height: 5px;
+    -fx-max-height: 5px;
+    -fx-alignment: center;
+}
+
+.student-sheet-backdrop {
+    -fx-background-color: rgba(20, 25, 40, 0.48);
+}
+
+.student-service-grid {
+    -fx-alignment: center-right;
+}
+
+.student-service-tile {
+    -fx-min-width: 96px;
+    -fx-pref-width: 108px;
+    -fx-min-height: 82px;
+    -fx-alignment: center;
+    -fx-font-size: 11px;
+}
+
+.student-service-tile .label {
+    -fx-text-fill: -fx-text;
+    -fx-font-size: 10px;
+}
+
+.table-view {
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 12px;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 12px;
+    -fx-padding: 4px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -fx-primary-soft;
+    -fx-background-radius: 9px 9px 0 0;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -fx-border transparent;
+    -fx-padding: 11px 8px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -fx-primary-strong;
+    -fx-font-weight: 700;
+}
+
+.table-row-cell {
+    -fx-background-color: -fx-surface;
+    -fx-border-color: transparent transparent -fx-border transparent;
+    -fx-cell-size: 42px;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: -fx-surface-raised;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: -fx-primary-soft;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: derive(-fx-primary-soft, -3%);
+    -fx-text-background-color: -fx-text;
+}
+
+.table-cell {
+    -fx-text-fill: -fx-text;
+    -fx-border-color: transparent;
+    -fx-padding: 7px 10px;
+}
+
+.assistant-header {
+    -fx-border-color: transparent transparent -fx-border transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.assistant-status {
+    -fx-font-size: 12px;
+}
+
+.chat-scroll, .chat-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.chat-composer {
+    -fx-border-color: -fx-border transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.chat-input {
+    -fx-font-size: 14px;
+    -fx-padding: 12px 14px;
+}
+
+.chat-suggestions .button, .suggestion-button {
+    -fx-background-color: -fx-primary-soft;
+    -fx-border-color: transparent;
+    -fx-text-fill: -fx-primary-strong;
+    -fx-padding: 7px 12px;
+}
+
+.chat-bubble {
+    -fx-padding: 12px 14px;
+}
+
+.chat-user {
+    -fx-background-color: -fx-secondary-soft;
+    -fx-border-color: derive(-fx-secondary, 55%);
+}
+
+.chat-assistant {
+    -fx-background-color: -fx-surface;
+}
+
+.chat-pending {
+    -fx-background-color: -fx-warning-soft;
+    -fx-border-color: derive(-fx-warning, 55%);
+}
+
+.chat-message-author {
+    -fx-font-weight: 700;
+    -fx-text-fill: -fx-primary-strong;
+}
+
+.chat-message-content {
+    -fx-text-fill: -fx-text;
+    -fx-line-spacing: 3px;
+}
+
+.chat-message-time {
+    -fx-font-size: 11px;
+}
+
+.dialog-pane {
+    -fx-background-color: -fx-surface;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: -fx-primary-soft;
+}
+
+.tooltip {
+    -fx-background-color: -fx-text;
+    -fx-text-fill: white;
+    -fx-background-radius: 6px;
+}
+
+.dark-theme {
+    -fx-primary: #a99dfb;
+    -fx-primary-strong: #c5bdff;
+    -fx-primary-soft: #343253;
+    -fx-secondary: #69c9bd;
+    -fx-secondary-soft: #203d3b;
+    -fx-accent: #f5bd70;
+    -fx-background: #1b1d2b;
+    -fx-surface: #252838;
+    -fx-surface-raised: #2b2e40;
+    -fx-border: #3a3e53;
+    -fx-text: #eeeff8;
+    -fx-muted: #b0b3c8;
+    -fx-success: #70d2a4;
+    -fx-success-soft: #234336;
+    -fx-warning: #f1c36d;
+    -fx-warning-soft: #443922;
+    -fx-danger: #ff8995;
+    -fx-danger-soft: #482b35;
+    -fx-info: #89bdf0;
+    -fx-info-soft: #283a50;
+    -fx-background-color: -fx-background;
+    -fx-control-inner-background: -fx-surface;
+    -fx-text-fill: -fx-text;
+}
+
+.dark-theme .login-brand-panel .label {
+    -fx-text-fill: white;
+}
+
+.dark-theme .login-content {
+    -fx-background-color: -fx-background;
+}
+
+.dark-theme .table-view {
+    -fx-background-color: -fx-surface;
+    -fx-control-inner-background: -fx-surface;
+}
+
+.dark-theme .table-row-cell {
+    -fx-background-color: -fx-surface;
+}
+
+.dark-theme .table-row-cell:odd {
+    -fx-background-color: -fx-surface-raised;
+}
+
+.dark-theme .table-row-cell:selected {
+    -fx-background-color: -fx-primary-soft;
+}
+
+.dark-theme .table-view .column-header-background {
+    -fx-background-color: -fx-primary-soft;
+}
+
+.dark-theme .text-field, .dark-theme .password-field,
+.dark-theme .combo-box, .dark-theme .choice-box, .dark-theme .date-picker {
+    -fx-background-color: -fx-surface;
+    -fx-control-inner-background: -fx-surface;
+    -fx-text-fill: -fx-text;
+}
+
+.dark-theme .button, .dark-theme .toggle-button {
+    -fx-background-color: -fx-surface-raised;
+    -fx-border-color: -fx-border;
+    -fx-text-fill: -fx-text;
+}
+
+.dark-theme .primary-button {
+    -fx-background-color: -fx-primary;
+    -fx-border-color: -fx-primary;
+    -fx-text-fill: #201d38;
+}
+
+.dark-theme .navigation, .dark-theme .app-header {
+    -fx-background-color: -fx-surface;
+}
+
+.dark-theme .navigation-scroll, .dark-theme .navigation-scroll > .viewport {
+    -fx-background-color: -fx-surface;
+}
+
+.dark-theme .user-avatar {
+    -fx-background-color: -fx-primary-soft;
+}
+
+.dark-theme .user-avatar-text {
+    -fx-text-fill: -fx-primary-strong;
+}
+
+.dark-theme .navigation .button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-muted;
+}
+
+.dark-theme .navigation .button.active,
+.dark-theme .navigation .button:hover {
+    -fx-background-color: -fx-primary-soft;
+    -fx-text-fill: -fx-primary-strong;
+}
+
+.dark-theme .chat-user {
+    -fx-background-color: -fx-secondary-soft;
+}
+
+.dark-theme .chat-pending {
+    -fx-background-color: -fx-warning-soft;
+}
+
+.dark-theme .student-hero {
+    -fx-background-color: linear-gradient(to bottom right, #164f4d, #1d716b);
+}
+
+.dark-theme .student-hero-action {
+    -fx-background-color: -fx-surface;
+    -fx-border-color: -fx-border;
+    -fx-text-fill: -fx-secondary;
+}
+
+.dark-theme .student-hero-action .ui-icon {
+    -fx-fill: -fx-secondary;
+}
+
+.dark-theme .student-header, .dark-theme .student-bottom-navigation,
+.dark-theme .student-stat-card, .dark-theme .student-notice-card,
+.dark-theme .student-service-sheet {
+    -fx-background-color: -fx-surface;
+}
+
+.dark-theme .student-nav-button {
+    -fx-background-color: transparent;
+}
+
+.dark-theme .student-nav-button.active {
+    -fx-background-color: -fx-secondary-soft;
+}
+
+.dark-theme .student-profile-button {
+    -fx-background-color: -fx-primary-soft;
+}
