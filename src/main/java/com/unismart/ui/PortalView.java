@@ -118,9 +118,8 @@ public class PortalView {
         BorderPane layout = new BorderPane();
         layout.setNodeOrientation(NodeOrientation.RIGHT_TO_LEFT);
         layout.getStyleClass().add("student-portal");
-        layout.setTop(studentHeader(data));
         studentContent = new VBox(16);
-        studentContent.setPadding(new Insets(16));
+        studentContent.setPadding(new Insets(16, 16, 26, 16));
         ScrollPane scroll = new ScrollPane(studentContent);
         scroll.setFitToWidth(true);
         scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
@@ -131,31 +130,6 @@ public class PortalView {
         portal.setNodeOrientation(NodeOrientation.RIGHT_TO_LEFT);
         showStudentSection("home", data);
         return portal;
-    }
-
-    /** بيبني شريط UniSmart مع اختصارات الملف والتنبيهات. */
-    private HBox studentHeader(StudentPortalData data) {
-        Label logo = new Label("UniSmart");
-        logo.getStyleClass().add("student-brand");
-        Label subtitle = new Label("بوابة الطالب");
-        subtitle.getStyleClass().add("student-brand-caption");
-        VBox brand = new VBox(1, logo, subtitle);
-        Region spacer = new Region();
-        HBox.setHgrow(spacer, Priority.ALWAYS);
-        Button alerts = IconButton.create("", "bell", "student-header-icon");
-        alerts.setTooltip(new javafx.scene.control.Tooltip("التنبيهات"));
-        alerts.setOnAction(event -> showStudentSection("notifications", data));
-        String initial = user.displayName() == null || user.displayName().isBlank()
-                ? "؟" : user.displayName().substring(0, 1);
-        Button profile = new Button(initial);
-        profile.getStyleClass().add("user-avatar");
-        profile.getStyleClass().add("student-profile-button");
-        profile.setOnAction(event -> showStudentSection("profile", data));
-        HBox header = new HBox(12, brand, spacer, alerts, profile);
-        header.setAlignment(Pos.CENTER);
-        header.setPadding(new Insets(10, 18, 10, 18));
-        header.getStyleClass().add("student-header");
-        return header;
     }
 
     /** بيجهز شريط تنقل سفلي لخمس وجهات حقيقية في بوابة الطالب. */
@@ -274,6 +248,7 @@ public class PortalView {
         number.getStyleClass().add("student-stat-value");
         VBox card = new VBox(8, UiIcon.create(icon, 20), caption, number);
         card.getStyleClass().add("student-stat-card");
+        card.setAlignment(Pos.CENTER_RIGHT);
         return card;
     }
 
@@ -354,7 +329,11 @@ public class PortalView {
         Label heading = title(title);
         Label detail = new Label(description);
         detail.getStyleClass().add("muted-text");
-        VBox page = new VBox(12, heading, detail, content);
+        detail.setWrapText(true);
+        VBox body = new VBox(content);
+        body.getStyleClass().add("panel-card");
+        body.setPadding(new Insets(16));
+        VBox page = new VBox(12, heading, detail, body);
         page.getStyleClass().add("student-section-page");
         return page;
     }
@@ -534,39 +513,87 @@ public class PortalView {
 
     /** بيعرض بيانات الموظف والإجازات والحضور وأزرار التسجيل. */
     private Parent employeePage() {
-        VBox page = new VBox(14);
-        page.getChildren().add(title("بوابة الموظف"));
+        VBox page = new VBox(16);
+        page.setPadding(new Insets(4));
+        page.getStyleClass().add("employee-page");
         try {
-            page.getChildren().add(profileCard(portalService.employeeProfile(user),
-                    List.of("الاسم", "الرقم القومي", "القسم", "المسمى الوظيفي", "البريد")));
-            HBox actions = new HBox(8,
-                    button("طلب إجازة", this::addLeave),
-                    button("تسجيل حضور", () -> markAttendance(true)),
-                    button("تسجيل انصراف", () -> markAttendance(false)));
-            page.getChildren().addAll(actions, sectionHeading("إجازاتي"));
-            page.getChildren().add(SimpleTableView.create(
-                    List.of("نوع الإجازة", "من", "إلى", "السبب", "الحالة"),
-                    portalService.employeeLeaves(user)));
-            page.getChildren().add(sectionHeading("سجل الحضور"));
-            page.getChildren().add(SimpleTableView.create(
-                    List.of("التاريخ", "الحضور", "الانصراف"),
-                    portalService.employeeAttendance(user)));
+            String[] profile = portalService.employeeProfile(user);
+            page.getChildren().add(employeeHero(profile));
+            page.getChildren().add(panel("بياناتي", "بياناتك الوظيفية المسجلة في النظام",
+                    profileCard(profile, List.of("الاسم", "الرقم القومي", "القسم", "المسمى الوظيفي",
+                            "البريد"))));
+            page.getChildren().add(panel("إجازاتي", "الطلبات المسجلة وحالتها",
+                    SimpleTableView.create(List.of("نوع الإجازة", "من", "إلى", "السبب", "الحالة"),
+                            portalService.employeeLeaves(user))));
+            page.getChildren().add(panel("سجل الحضور", "حضورك وانصرافك في آخر الأيام",
+                    SimpleTableView.create(List.of("التاريخ", "الحضور", "الانصراف"),
+                            portalService.employeeAttendance(user))));
         } catch (SQLException | IllegalArgumentException exception) {
             page.getChildren().add(errorLabel(exception.getMessage()));
         }
-        return page;
+        ScrollPane scroll = new ScrollPane(page);
+        scroll.setFitToWidth(true);
+        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scroll.getStyleClass().add("student-content-scroll");
+        return scroll;
     }
 
-    /** بيبني بطاقة بيانات شخصية بعناوين مناسبة للدور. */
-    private VBox profileCard(String[] values, List<String> labels) {
-        VBox card = new VBox(7);
-        card.getStyleClass().add("stat-card");
-        card.setPadding(new Insets(14));
-        if (values.length == 0) return card;
+    /** بيعرض ترحيبًا ببيانات الموظف وأزرار الحضور والإجازة. */
+    private VBox employeeHero(String[] profile) {
+        Label eyebrow = new Label("مساحة الموظف");
+        eyebrow.getStyleClass().add("student-hero-eyebrow");
+        String name = profile.length > 0 && !profile[0].isBlank() ? profile[0] : user.displayName();
+        Label welcome = new Label("مرحبًا، " + name);
+        welcome.getStyleClass().add("student-hero-title");
+        welcome.setWrapText(true);
+        String jobTitle = profile.length > 3 && !profile[3].isBlank() ? profile[3] : "موظف";
+        String department = profile.length > 2 && !profile[2].isBlank() ? profile[2] : "—";
+        Label details = new Label(jobTitle + "  •  " + department);
+        details.getStyleClass().add("student-hero-detail");
+        Button leave = IconButton.create("طلب إجازة", "request", "student-hero-action");
+        leave.setOnAction(event -> addLeave());
+        Button checkIn = IconButton.create("تسجيل حضور", "clock", "student-hero-action");
+        checkIn.setOnAction(event -> markAttendance(true));
+        Button checkOut = IconButton.create("تسجيل انصراف", "logout", "student-hero-action");
+        checkOut.setOnAction(event -> markAttendance(false));
+        HBox actions = new HBox(8, leave, checkIn, checkOut);
+        VBox hero = new VBox(8, eyebrow, welcome, details, actions);
+        hero.getStyleClass().add("student-hero");
+        return hero;
+    }
+
+    /** بيجهز بطاقة بيضاء بعنوان ووصف ومحتوى لعناصر البوابة. */
+    private VBox panel(String title, String subtitle, Parent content) {
+        Label heading = new Label(title);
+        heading.getStyleClass().add("section-title");
+        Label detail = new Label(subtitle);
+        detail.getStyleClass().add("muted-text");
+        detail.setWrapText(true);
+        VBox box = new VBox(12, heading, detail, content);
+        box.getStyleClass().add("panel-card");
+        box.setPadding(new Insets(18));
+        return box;
+    }
+
+    /** بيبني بطاقة بيانات شخصية بعناوين وقيم في صفوف مرتبة. */
+    private FlowPane profileCard(String[] values, List<String> labels) {
+        FlowPane grid = new FlowPane(12, 10);
+        grid.getStyleClass().add("profile-grid");
+        if (values.length == 0) return grid;
         for (int index = 0; index < labels.size() && index < values.length; index++) {
-            card.getChildren().add(new Label(labels.get(index) + ": " + values[index]));
+            Label caption = new Label(labels.get(index));
+            caption.getStyleClass().add("profile-caption");
+            Label value = new Label(values[index] == null || values[index].isBlank()
+                    ? "—" : values[index]);
+            value.getStyleClass().add("profile-value");
+            value.setWrapText(true);
+            VBox cell = new VBox(4, caption, value);
+            cell.getStyleClass().add("profile-cell");
+            cell.setMinWidth(190);
+            cell.setPrefWidth(210);
+            grid.getChildren().add(cell);
         }
-        return card;
+        return grid;
     }
 
     /** بيضيف طلب طالب بعد ما ياخد نوعه وتفاصيله من نموذج واحد. */

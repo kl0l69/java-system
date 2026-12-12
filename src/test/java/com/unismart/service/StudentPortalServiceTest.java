@@ -47,6 +47,20 @@ class StudentPortalServiceTest {
                 level = result.getInt(2);
             }
         }
+        clearStudentLifeTables();
+    }
+
+    /** بيفرغ جداول حياة الطالب عشان كل اختبار يبدأ من حالة معروفة. */
+    private void clearStudentLifeTables() throws Exception {
+        String[] tables = {"student_enrollments", "student_fees", "student_attendance",
+            "student_documents", "student_notifications", "student_schedule"};
+        try (Connection connection = database.getConnection()) {
+            for (String table : tables) {
+                try (java.sql.Statement statement = connection.createStatement()) {
+                    statement.executeUpdate("DELETE FROM " + table);
+                }
+            }
+        }
     }
 
     /** بيقصر الرسوم والحضور والمواد والمستندات على الطالب المرتبط بالحساب. */

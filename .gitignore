@@ -1,0 +1,23 @@
+# مخرجات البناء
+target/
+build/
+out/
+
+# قاعدة البيانات المحلية التي تُنشأ عند التشغيل
+data/
+*.db
+*.db-journal
+*.db-wal
+
+# إعدادات بيئة التطوير
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# ملفات نظام التشغيل والسجلات
+.DS_Store
+Thumbs.db
+*.log

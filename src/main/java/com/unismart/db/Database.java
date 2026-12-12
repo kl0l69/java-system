@@ -125,6 +125,7 @@ public class Database {
             seedOrganization(connection);
             seedPeople(connection);
             seedCoursesAndGrades(connection);
+            seedStudentLife(connection);
             seedAccounts(connection);
             seedPermissions(connection);
             seedAnnouncements(connection);
@@ -291,6 +292,286 @@ public class Database {
             insert.setDouble(7, total);
             insert.setString(8, letter);
             insert.setDouble(9, gpa);
+            insert.executeUpdate();
+        }
+    }
+
+    /** بيضيف بيانات التشغيل اليومية للتسجيل والرسوم والحضور والجدول والمستندات والتنبيهات. */
+    private void seedStudentLife(Connection connection) throws SQLException {
+        seedEnrollments(connection);
+        seedFees(connection);
+        seedAttendance(connection);
+        seedSchedule(connection);
+        seedDocuments(connection);
+        seedNotifications(connection);
+        seedEmployeeRecords(connection);
+        seedSecurityRecords(connection);
+    }
+
+    /** بيربط كل طالب تجريبي بالمواد المسجلة في الفصل الحالي. */
+    private void seedEnrollments(Connection connection) throws SQLException {
+        String sql = "INSERT INTO student_enrollments(student_id, course_id, term, status) "
+                + "VALUES(?, ?, ?, ?)";
+        try (PreparedStatement insert = connection.prepareStatement(sql)) {
+            for (int studentId = 1; studentId <= 8; studentId++) {
+                for (int courseId = 1; courseId <= 3; courseId++) {
+                    insert.setInt(1, studentId);
+                    insert.setInt(2, courseId);
+                    insert.setString(3, "الفصل الأول 2025");
+                    insert.setString(4, studentId == 8 && courseId == 3 ? "منسحب" : "مسجل");
+                    insert.executeUpdate();
+                }
+            }
+        }
+    }
+
+    /** بيضيف فواتير الرسوم والمدفوع منها لكل طالب. */
+    private void seedFees(Connection connection) throws SQLException {
+        String[][] fees = {
+            {"رسوم الفصل الدراسي", "15000", "10000", "2026-12-25"},
+            {"أنشطة طلابية", "1200", "1200", "2026-12-10"},
+            {"تأمين المعامل", "600", "0", "2027-01-20"}
+        };
+        String sql = "INSERT INTO student_fees(student_id, fee_name, amount, paid_amount, due_date) "
+                + "VALUES(?, ?, ?, ?, ?)";
+        try (PreparedStatement insert = connection.prepareStatement(sql)) {
+            for (int studentId = 1; studentId <= 8; studentId++) {
+                for (String[] fee : fees) {
+                    insert.setInt(1, studentId);
+                    insert.setString(2, fee[0]);
+                    insert.setDouble(3, Double.parseDouble(fee[1]));
+                    insert.setDouble(4, Double.parseDouble(fee[2]));
+                    insert.setString(5, fee[3]);
+                    insert.executeUpdate();
+                }
+            }
+        }
+    }
+
+    /** بيضيف سجل حضور تجريبي لكل طالب في مواده الثلاثة. */
+    private void seedAttendance(Connection connection) throws SQLException {
+        String[] dates = {"2026-11-02", "2026-11-09", "2026-11-16", "2026-11-23", "2026-11-30",
+            "2026-12-07"};
+        String[] statuses = {"حاضر", "حاضر", "متأخر", "حاضر", "غائب", "حاضر"};
+        String sql = "INSERT INTO student_attendance(student_id, course_id, attendance_date, "
+                + "attendance_status, notes) VALUES(?, ?, ?, ?, ?)";
+        try (PreparedStatement insert = connection.prepareStatement(sql)) {
+            for (int studentId = 1; studentId <= 8; studentId++) {
+                for (int courseId = 1; courseId <= 3; courseId++) {
+                    for (int day = 0; day < dates.length; day++) {
+                        insert.setInt(1, studentId);
+                        insert.setInt(2, courseId);
+                        insert.setString(3, dates[day]);
+                        insert.setString(4, statuses[(day + courseId) % statuses.length]);
+                        insert.setString(5, "");
+                        insert.executeUpdate();
+                    }
+                }
+            }
+        }
+    }
+
+    /** بيضيف جدول المحاضرات والامتحانات لكل قسم وفرقة. */
+    private void seedSchedule(Connection connection) throws SQLException {
+        String[][] lectures = {
+            {"1", "الأحد", "09:00", "10:30", "قاعة 101", "م. كريم حسن"},
+            {"1", "الثلاثاء", "11:00", "12:30", "معمل 204", "م. منى إبراهيم"},
+            {"2", "الاثنين", "09:00", "10:30", "مدرج 2", "م. سامح فؤاد"}
+        };
+        String lectureSql = "INSERT INTO student_schedule(event_type, course_id, department_id, "
+                + "level, term, study_day, event_date, start_time, end_time, room, instructor) "
+                + "VALUES('محاضرة', ?, ?, ?, ?, ?, '', ?, ?, ?, ?)";
+        String examSql = "INSERT INTO student_schedule(event_type, course_id, department_id, "
+                + "level, term, study_day, event_date, start_time, end_time, room, instructor) "
+                + "VALUES('امتحان', ?, ?, ?, ?, '', ?, ?, ?, ?, ?)";
+        try (PreparedStatement lecture = connection.prepareStatement(lectureSql);
+             PreparedStatement exam = connection.prepareStatement(examSql)) {
+            for (int courseId = 1; courseId <= 3; courseId++) {
+                String[] row = lectures[courseId - 1];
+                int departmentId = Integer.parseInt(row[0]);
+                for (int level = 1; level <= 4; level++) {
+                    lecture.setInt(1, courseId);
+                    lecture.setInt(2, departmentId);
+                    lecture.setInt(3, level);
+                    lecture.setString(4, "الفصل الأول 2025");
+                    lecture.setString(5, row[1]);
+                    lecture.setString(6, row[2]);
+                    lecture.setString(7, row[3]);
+                    lecture.setString(8, row[4]);
+                    lecture.setString(9, row[5]);
+                    lecture.executeUpdate();
+
+                    exam.setInt(1, courseId);
+                    exam.setInt(2, departmentId);
+                    exam.setInt(3, level);
+                    exam.setString(4, "الفصل الأول 2025");
+                    exam.setString(5, String.format(Locale.ROOT, "2027-01-%02d", 10 + courseId));
+                    exam.setString(6, "09:00");
+                    exam.setString(7, "11:00");
+                    exam.setString(8, "قاعة الامتحانات");
+                    exam.setString(9, row[5]);
+                    exam.executeUpdate();
+                }
+            }
+        }
+    }
+
+    /** بيضيف مستندات الطلاب التجريبية. */
+    private void seedDocuments(Connection connection) throws SQLException {
+        String sql = "INSERT INTO student_documents(student_id, document_type, reference_number, "
+                + "issue_date, expiry_date, notes) VALUES(?, ?, ?, ?, ?, ?)";
+        try (PreparedStatement insert = connection.prepareStatement(sql)) {
+            for (int studentId = 1; studentId <= 8; studentId++) {
+                insert.setInt(1, studentId);
+                insert.setString(2, "إثبات قيد");
+                insert.setString(3, String.format(Locale.ROOT, "UNI-2026-%03d", studentId));
+                insert.setString(4, "2026-09-20");
+                insert.setString(5, "2027-09-20");
+                insert.setString(6, "ساري");
+                insert.executeUpdate();
+
+                insert.setInt(1, studentId);
+                insert.setString(2, "بطاقة طالب");
+                insert.setString(3, String.format(Locale.ROOT, "CARD-2026-%03d", studentId));
+                insert.setString(4, "2026-10-01");
+                insert.setString(5, "2027-10-01");
+                insert.setString(6, "");
+                insert.executeUpdate();
+            }
+        }
+    }
+
+    /** بيضيف تنبيهات موجهة للجميع وللقسم وللفرقة ولطالب محدد. */
+    private void seedNotifications(Connection connection) throws SQLException {
+        String sql = "INSERT INTO student_notifications(target_type, target_id, title, body, "
+                + "expires_at) VALUES(?, ?, ?, ?, ?)";
+        try (PreparedStatement insert = connection.prepareStatement(sql)) {
+            insertRow(insert, "ALL", null, "بدء تسجيل المقررات",
+                    "تسجيل المقررات للفصل الثاني متاح من الأحد حتى الخميس على بوابة الطالب.",
+                    "2027-02-15");
+            insertRow(insert, "DEPARTMENT", 1, "ورشة قواعد البيانات",
+                    "ورشة عملية لقسم نظم المعلومات في معمل 204 يوم الثلاثاء الساعة الحادية عشرة.",
+                    "2027-01-30");
+            insertRow(insert, "LEVEL", 2, "مراجعة قبل الامتحان",
+                    "مراجعة مفتوحة لمقرر قواعد البيانات قبل الامتحان النهائي في المدرج الثاني.",
+                    "2027-01-15");
+            insertRow(insert, "STUDENT", 1, "تحديث بياناتك",
+                    "يرجى تحديث رقم الهاتف والعنوان من صفحة الملف الشخصي قبل نهاية الشهر.",
+                    "2027-01-05");
+        }
+    }
+
+    /** بيكتب صف تنبيه واحد بالمعاملات المطلوبة. */
+    private void insertRow(PreparedStatement insert, String targetType, Integer targetId,
+            String title, String body, String expiresAt) throws SQLException {
+        insert.setString(1, targetType);
+        if (targetId == null) insert.setNull(2, java.sql.Types.INTEGER);
+        else insert.setInt(2, targetId);
+        insert.setString(3, title);
+        insert.setString(4, body);
+        insert.setString(5, expiresAt);
+        insert.executeUpdate();
+    }
+
+    /** بيضيف إجازات وسجل حضور للموظفين التجريبيين. */
+    private void seedEmployeeRecords(Connection connection) throws SQLException {
+        String leaveSql = "INSERT INTO employee_leaves(employee_id, leave_type, start_date, "
+                + "end_date, reason, status) VALUES(?, ?, ?, ?, ?, ?)";
+        try (PreparedStatement insert = connection.prepareStatement(leaveSql)) {
+            insert.setInt(1, 1);
+            insert.setString(2, "إجازة اعتيادية");
+            insert.setString(3, "2026-11-10");
+            insert.setString(4, "2026-11-12");
+            insert.setString(5, "ظروف عائلية");
+            insert.setString(6, "معتمد");
+            insert.executeUpdate();
+
+            insert.setInt(1, 1);
+            insert.setString(2, "إجازة مرضية");
+            insert.setString(3, "2026-10-05");
+            insert.setString(4, "2026-10-06");
+            insert.setString(5, "تقرير طبي");
+            insert.setString(6, "معتمد");
+            insert.executeUpdate();
+
+            insert.setInt(1, 2);
+            insert.setString(2, "إجازة اعتيادية");
+            insert.setString(3, "2027-01-04");
+            insert.setString(4, "2027-01-06");
+            insert.setString(5, "سفر");
+            insert.setString(6, "جديد");
+            insert.executeUpdate();
+        }
+        String attendanceSql = "INSERT INTO employee_attendance(employee_id, work_date, check_in, "
+                + "check_out) VALUES(?, ?, ?, ?)";
+        String[] workDays = {"2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10",
+            "2026-12-11"};
+        try (PreparedStatement insert = connection.prepareStatement(attendanceSql)) {
+            for (int employeeId = 1; employeeId <= 3; employeeId++) {
+                for (int day = 0; day < workDays.length; day++) {
+                    insert.setInt(1, employeeId);
+                    insert.setString(2, workDays[day]);
+                    insert.setString(3, String.format(Locale.ROOT, "08:%02d", 45 + day % 10));
+                    insert.setString(4, String.format(Locale.ROOT, "16:%02d", 50 + day % 8));
+                    insert.executeUpdate();
+                }
+            }
+        }
+    }
+
+    /** بيضيف حركات الأمن والزوار والبلاغات التجريبية. */
+    private void seedSecurityRecords(Connection connection) throws SQLException {
+        String logSql = "INSERT INTO security_logs(person_name, movement, gate_name, occurred_at) "
+                + "VALUES(?, ?, ?, ?)";
+        String[][] movements = {
+            {"مريم أحمد", "دخول", "البوابة الرئيسية", "2026-12-10 08:15:00"},
+            {"عمر محمد", "دخول", "بوابة الكلية", "2026-12-10 08:40:00"},
+            {"د. هالة محمود", "دخول", "البوابة الرئيسية", "2026-12-10 09:05:00"},
+            {"عمر محمد", "خروج", "بوابة الكلية", "2026-12-10 15:20:00"},
+            {"سارة محمود", "دخول", "بوابة المعامل", "2026-12-11 10:10:00"},
+            {"سارة محمود", "خروج", "بوابة المعامل", "2026-12-11 13:45:00"}
+        };
+        try (PreparedStatement insert = connection.prepareStatement(logSql)) {
+            for (String[] movement : movements) {
+                insert.setString(1, movement[0]);
+                insert.setString(2, movement[1]);
+                insert.setString(3, movement[2]);
+                insert.setString(4, movement[3]);
+                insert.executeUpdate();
+            }
+        }
+        String visitorSql = "INSERT INTO visitors(full_name, national_id, host_name, purpose, "
+                + "check_in, check_out) VALUES(?, ?, ?, ?, ?, ?)";
+        try (PreparedStatement insert = connection.prepareStatement(visitorSql)) {
+            insert.setString(1, "خالد عبد الله");
+            insert.setString(2, "29001011234571");
+            insert.setString(3, "د. هالة محمود");
+            insert.setString(4, "اجتماع مجلس الكلية");
+            insert.setString(5, "2026-12-10 10:00:00");
+            insert.setString(6, "2026-12-10 12:30:00");
+            insert.executeUpdate();
+
+            insert.setString(1, "هند مصطفى");
+            insert.setString(2, "29501011234582");
+            insert.setString(3, "م. كريم حسن");
+            insert.setString(4, "صيانة معمل الحاسب");
+            insert.setString(5, "2026-12-11 09:30:00");
+            insert.setString(6, null);
+            insert.executeUpdate();
+        }
+        String incidentSql = "INSERT INTO incidents(title, details, severity, status) "
+                + "VALUES(?, ?, ?, ?)";
+        try (PreparedStatement insert = connection.prepareStatement(incidentSql)) {
+            insert.setString(1, "تأخر فتح بوابة المعامل");
+            insert.setString(2, "البوابة الجانبية للمعامل فضلت مقفولة ربع ساعة عن موعدها.");
+            insert.setString(3, "منخفض");
+            insert.setString(4, "مغلق");
+            insert.executeUpdate();
+
+            insert.setString(1, "تكرار دخول من غير بطاقة");
+            insert.setString(2, "طالب دخل من بوابة الزوار مرتين في نفس الأسبوع.");
+            insert.setString(3, "متوسط");
+            insert.setString(4, "قيد المتابعة");
             insert.executeUpdate();
         }
     }

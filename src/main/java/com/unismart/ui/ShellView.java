@@ -377,16 +377,24 @@ public class ShellView {
         };
     }
 
-    /** بيجهز قائمة المستخدم المصغرة مع الحساب والخروج. */
+    /** بيجهز قائمة المستخدم المصغرة مع الاسم والدور والخروج. */
     private MenuButton createAccountMenu() {
-        String initial = user.displayName() == null || user.displayName().isBlank()
-                ? "؟" : user.displayName().substring(0, 1);
-        Label avatarText = new Label(initial);
+        String displayName = user.displayName() == null || user.displayName().isBlank()
+                ? user.username() : user.displayName();
+        Label avatarText = new Label(initialOf(displayName));
         avatarText.getStyleClass().add("user-avatar-text");
         StackPane avatar = new StackPane(avatarText);
         avatar.getStyleClass().add("user-avatar");
-        MenuButton menu = new MenuButton("", avatar);
-        menu.setTooltip(new Tooltip(user.displayName() + " • " + roleName(user.roleCode())));
+        Label nameLabel = new Label(displayName);
+        nameLabel.getStyleClass().add("account-name");
+        Label roleLabel = new Label(roleName(user.roleCode()));
+        roleLabel.getStyleClass().add("account-role");
+        VBox identity = new VBox(1, nameLabel, roleLabel);
+        identity.setAlignment(Pos.CENTER_RIGHT);
+        HBox content = new HBox(9, avatar, identity);
+        content.setAlignment(Pos.CENTER);
+        MenuButton menu = new MenuButton("", content);
+        menu.setTooltip(new Tooltip(displayName + " • " + roleName(user.roleCode())));
         menu.getStyleClass().add("account-menu");
         MenuItem profile = new MenuItem("الملف الشخصي", UiIcon.create("user", 16));
         profile.setOnAction(event -> openProfile());
@@ -396,6 +404,15 @@ public class ShellView {
         logout.setOnAction(event -> onLogout.run());
         menu.getItems().addAll(profile, password, logout);
         return menu;
+    }
+
+    /** بيرجع أول حرف من الاسم لعرضه في دائرة الحساب. */
+    private String initialOf(String name) {
+        String trimmed = name == null ? "" : name.trim();
+        if (trimmed.isEmpty()) return "؟";
+        int index = 0;
+        while (index < trimmed.length() && !Character.isLetterOrDigit(trimmed.charAt(index))) index++;
+        return index < trimmed.length() ? trimmed.substring(index, index + 1) : trimmed.substring(0, 1);
     }
 
     /** بيفتح بوابة المستخدم كملفه الشخصي لو عنده صلاحية عليها. */
@@ -446,7 +463,7 @@ public class ShellView {
         if (values == null) return;
         try {
             passwordService.resetPassword(user, values[0], values[1]);
-            showInfo("اتغيرت كلمة المرور، لازم تكون 8 حروف على الأقل");
+            showInfo("تم إعادة تعيين كلمة المرور بنجاح");
         } catch (SQLException | IllegalArgumentException exception) {
             showError(exception.getMessage());
         }

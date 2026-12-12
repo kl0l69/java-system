@@ -92,7 +92,7 @@ public class AIChatView {
     /** بيضيف ترحيبًا يوضح للمستخدم حدود المعلومات التي يقدر المساعد يعرضها. */
     private void addWelcomeMessage() {
         addMessage("المساعد الذكي",
-                "أهلاً " + user.displayName() + " 👋\n"
+                "أهلاً " + user.displayName() + "\n"
                         + "اسألني عن خدمات UniSmart. هعتمد على قاعدة المعرفة وبيانات حسابك المسموح بها، "
                         + "ولو المعلومة مش متاحة هقولك بوضوح.",
                 "assistant");

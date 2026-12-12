@@ -33,7 +33,9 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Window;
@@ -47,6 +49,7 @@ public class RecordTableView {
     private final Window owner;
     private final TableView<TableRecord> table = new TableView<>();
     private final TextField searchField = new TextField();
+    private final Label countLabel = new Label();
 
     /** بيستقبل تعريف الوحدة والمستخدم والخدمات اللي بتحكم الوصول للبيانات. */
     public RecordTableView(ModuleDefinition module, AuthenticatedUser user,
@@ -72,12 +75,11 @@ public class RecordTableView {
         return root;
     }
 
-    /** بيجهز خانة البحث وأزرار الإضافة والتعديل والمسح والتصدير. */
+    /** بيجهز شريط البحث وعدد السجلات وأزرار الإضافة والتعديل والمسح والتصدير. */
     private VBox createToolbar() {
-        Label title = new Label(module.title());
-        title.getStyleClass().add("page-title");
-        searchField.setPromptText("ابحث في الجدول...");
-        searchField.setPrefWidth(200);
+        searchField.setPromptText("ابحث في " + module.title() + "...");
+        searchField.setPrefWidth(210);
+        searchField.getStyleClass().add("toolbar-search");
         searchField.setOnAction(event -> refreshRows());
         Button searchButton = IconButton.create("بحث", "search", "secondary-button");
         searchButton.setOnAction(event -> refreshRows());
@@ -90,8 +92,16 @@ public class RecordTableView {
         refreshButton.setOnAction(event -> refreshRows());
         FlowPane actions = new FlowPane(8, 8, searchField, searchButton, addButton, editButton,
                 deleteButton, exportButton, refreshButton);
-        actions.setPadding(new Insets(12, 0, 14, 0));
-        return new VBox(title, actions);
+        actions.setAlignment(javafx.geometry.Pos.CENTER_RIGHT);
+        countLabel.getStyleClass().add("count-chip");
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        HBox bar = new HBox(10, countLabel, spacer, actions);
+        bar.setAlignment(javafx.geometry.Pos.CENTER);
+        bar.getStyleClass().add("table-toolbar");
+        VBox toolbar = new VBox(bar);
+        toolbar.setPadding(new Insets(0, 0, 12, 0));
+        return toolbar;
     }
 
     /** بيعمل زر عملية وبيخفيه لو الدور الحالي مش مسموحله بيها. */
@@ -102,7 +112,7 @@ public class RecordTableView {
             case "delete" -> "trash";
             default -> "settings";
         };
-        String styleClass = "delete".equals(action) ? "danger-button" : "secondary-button";
+        String styleClass = "delete".equals(action) ? "danger-soft-button" : "secondary-button";
         if ("add".equals(action)) styleClass = "primary-button";
         Button button = IconButton.create(label, icon, styleClass);
         button.setOnAction(event -> callback.run());
@@ -181,6 +191,7 @@ public class RecordTableView {
         try {
             List<TableRecord> rows = recordService.findRecords(module, searchField.getText(), user);
             table.setItems(FXCollections.observableArrayList(rows));
+            countLabel.setText(rows.size() + (rows.size() == 1 ? " سجل" : " سجلات"));
         } catch (SQLException | IllegalArgumentException exception) {
             showError(exception.getMessage());
         }

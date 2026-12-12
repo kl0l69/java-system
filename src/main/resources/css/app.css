@@ -1012,3 +1012,306 @@
 .dark-theme .student-profile-button {
     -fx-background-color: -fx-primary-soft;
 }
+
+/* ------------------------------------------------------------------ */
+/* تحسينات الواجهة: لوحة التحكم وبطاقات البيانات وأدوات الجداول        */
+/* ------------------------------------------------------------------ */
+
+.dashboard-scroll, .dashboard-scroll > .viewport {
+    -fx-background-color: -fx-background;
+    -fx-border-color: transparent;
+}
+
+.dashboard-hero {
+    -fx-background-color: linear-gradient(to bottom left, -fx-primary-strong 0%, -fx-primary 62%, -fx-secondary 100%);
+    -fx-background-radius: 18px;
+    -fx-padding: 22px 24px;
+    -fx-effect: dropshadow(gaussian, rgba(60, 52, 160, 0.24), 20, 0.14, 0, 8);
+}
+
+.dashboard-hero .label {
+    -fx-text-fill: white;
+}
+
+.dashboard-hero-eyebrow {
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-text-fill: rgba(255, 255, 255, 0.82);
+}
+
+.dashboard-hero-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: 800;
+}
+
+.dashboard-hero-meta {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: rgba(255, 255, 255, 0.88);
+}
+
+.dashboard-statistics {
+    -fx-alignment: center-right;
+}
+
+.stat-card {
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 16px;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 16px;
+    -fx-padding: 16px;
+    -fx-effect: dropshadow(gaussian, rgba(34, 39, 78, 0.07), 14, 0.10, 0, 4);
+}
+
+.stat-card:hover {
+    -fx-border-color: derive(-fx-primary, 55%);
+    -fx-effect: dropshadow(gaussian, rgba(34, 39, 78, 0.12), 18, 0.12, 0, 6);
+}
+
+.stat-label {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -fx-muted;
+    -fx-font-weight: 600;
+}
+
+.stat-icon {
+    -fx-background-radius: 12px;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-max-width: 40px;
+    -fx-max-height: 40px;
+}
+
+.tone-primary {
+    -fx-background-color: -fx-primary-soft;
+}
+
+.tone-primary .ui-icon {
+    -fx-fill: -fx-primary;
+}
+
+.tone-secondary {
+    -fx-background-color: -fx-secondary-soft;
+}
+
+.tone-secondary .ui-icon {
+    -fx-fill: -fx-secondary;
+}
+
+.tone-info {
+    -fx-background-color: -fx-info-soft;
+}
+
+.tone-info .ui-icon {
+    -fx-fill: -fx-info;
+}
+
+.tone-warning {
+    -fx-background-color: -fx-warning-soft;
+}
+
+.tone-warning .ui-icon {
+    -fx-fill: -fx-warning;
+}
+
+.tone-success {
+    -fx-background-color: -fx-success-soft;
+}
+
+.tone-success .ui-icon {
+    -fx-fill: -fx-success;
+}
+
+.dashboard-analysis {
+    -fx-alignment: top-right;
+}
+
+.panel-card {
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 16px;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 16px;
+    -fx-effect: dropshadow(gaussian, rgba(34, 39, 78, 0.06), 14, 0.09, 0, 4);
+}
+
+.chart-row-label {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -fx-text;
+}
+
+.chart-row-value {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -fx-primary-strong;
+}
+
+.chart-bar {
+    -fx-pref-height: 9px;
+    -fx-min-height: 9px;
+    -fx-max-height: 9px;
+}
+
+.chart-bar > .track {
+    -fx-background-color: -fx-primary-soft;
+    -fx-background-radius: 8px;
+    -fx-background-insets: 0;
+}
+
+.chart-bar > .bar {
+    -fx-background-color: linear-gradient(to left, -fx-primary, -fx-secondary);
+    -fx-background-radius: 8px;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.announcement-card {
+    -fx-background-color: -fx-surface-raised;
+    -fx-background-radius: 12px;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 12px;
+}
+
+.announcement-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -fx-text;
+}
+
+.announcement-body {
+    -fx-font-size: 12px;
+    -fx-text-fill: -fx-muted;
+}
+
+.announcement-date {
+    -fx-font-size: 11px;
+    -fx-text-fill: -fx-muted;
+}
+
+.count-chip {
+    -fx-background-color: -fx-primary-soft;
+    -fx-background-radius: 100px;
+    -fx-padding: 7px 13px;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -fx-primary-strong;
+}
+
+.table-toolbar {
+    -fx-alignment: center-right;
+}
+
+.toolbar-search {
+    -fx-pref-width: 210px;
+}
+
+.danger-soft-button {
+    -fx-background-color: -fx-danger-soft;
+    -fx-border-color: transparent;
+    -fx-text-fill: -fx-danger;
+    -fx-font-weight: 700;
+}
+
+.danger-soft-button .ui-icon {
+    -fx-fill: -fx-danger;
+}
+
+.danger-soft-button:hover {
+    -fx-background-color: derive(-fx-danger-soft, -6%);
+    -fx-border-color: -fx-danger;
+}
+
+.account-name {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -fx-text;
+}
+
+.account-role {
+    -fx-font-size: 11px;
+    -fx-text-fill: -fx-muted;
+}
+
+.profile-grid {
+    -fx-alignment: top-right;
+}
+
+.profile-cell {
+    -fx-background-color: -fx-surface-raised;
+    -fx-background-radius: 11px;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 11px;
+    -fx-padding: 11px 13px;
+}
+
+.profile-caption {
+    -fx-font-size: 11px;
+    -fx-text-fill: -fx-muted;
+}
+
+.profile-value {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -fx-text;
+}
+
+.brand-footer-brand {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 800;
+    -fx-text-fill: white;
+}
+
+.brand-footer-text {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: rgba(255, 255, 255, 0.78);
+}
+
+.brand-footer-dot {
+    -fx-background-color: rgba(255, 255, 255, 0.55);
+    -fx-background-radius: 100px;
+    -fx-min-width: 5px;
+    -fx-max-width: 5px;
+    -fx-min-height: 5px;
+    -fx-max-height: 5px;
+}
+
+.table-view .scroll-bar:horizontal, .table-view .scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar > .increment-button, .scroll-bar > .decrement-button {
+    -fx-opacity: 0;
+    -fx-padding: 0;
+}
+
+.scroll-bar > .thumb {
+    -fx-background-color: derive(-fx-muted, 45%);
+    -fx-background-radius: 8px;
+}
+
+.scroll-bar > .thumb:hover {
+    -fx-background-color: derive(-fx-muted, 20%);
+}
+
+.dark-theme .dashboard-hero {
+    -fx-background-color: linear-gradient(to bottom left, #3b2f8f 0%, #4b3fb8 60%, #17635d 100%);
+}
+
+.dark-theme .panel-card, .dark-theme .profile-cell {
+    -fx-background-color: -fx-surface;
+}
+
+.dark-theme .chart-bar > .track {
+    -fx-background-color: derive(-fx-primary-soft, 8%);
+}
+
+.dark-theme .announcement-card {
+    -fx-background-color: -fx-surface-raised;
+}
+
+.brand-headline-block {
+    -fx-alignment: center-right;
+}
+
+.brand-description-text {
+    -fx-fill: rgba(255, 255, 255, 0.84);
+    -fx-font-size: 14px;
+}

@@ -33,6 +33,7 @@ import javafx.scene.layout.VBox;
 
 /** شاشة دخول مقسومة لهوية البراند ونموذج مناسب لكل أدوار الجامعة. */
 public class LoginView {
+    private static final double BRAND_TEXT_WIDTH = 330;
     private final Database database;
     private final Consumer<AuthenticatedUser> onLogin;
     private final AuthenticationService authenticationService;
@@ -72,13 +73,8 @@ public class LoginView {
 
         HBox logo = new HBox(12, brandMark(), brandWordmark());
         logo.setAlignment(Pos.CENTER_RIGHT);
-        Label headline = new Label("جامعتك كلها\nفي مكان واحد");
-        headline.getStyleClass().add("brand-headline");
-        headline.setWrapText(true);
-        Label description = new Label(
-                "نظام ذكي وبسيط يخلّي إدارة الجامعة، الدراسة، وخدمات الطلاب أسهل كل يوم.");
-        description.getStyleClass().add("brand-description");
-        description.setWrapText(true);
+        VBox headline = brandHeadline();
+        VBox description = brandDescription();
 
         VBox features = new VBox(10,
                 feature("shield", "بياناتك وصلاحياتك محفوظة"),
@@ -86,10 +82,53 @@ public class LoginView {
                 feature("assistant", "مساعد ذكي بالعربي"));
         Region spacer = new Region();
         VBox.setVgrow(spacer, Priority.ALWAYS);
-        Label footer = new Label("UniSmart  •  إدارة جامعية أذكى");
-        footer.getStyleClass().add("brand-description");
+        HBox footer = brandFooter();
         brand.getChildren().addAll(logo, spacer, headline, description, features, spacer(), footer);
         return brand;
+    }
+
+    /** بيبني عنوان البراند في سطرين منفصلين عشان العرض ما يتقصش في النافذة. */
+    private VBox brandHeadline() {
+        VBox headline = new VBox(4);
+        headline.setAlignment(Pos.CENTER_RIGHT);
+        headline.getStyleClass().add("brand-headline-block");
+        for (String line : new String[]{"جامعتك كلها", "في مكان واحد"}) {
+            headline.getChildren().add(brandText(line, "brand-headline"));
+        }
+        return headline;
+    }
+
+    /** بيرجع سطر نص عربي بعرض اللوحة واتجاه من اليمين للشمال. */
+    private Label brandText(String text, String styleClass) {
+        Label label = new Label(text);
+        label.getStyleClass().add(styleClass);
+        label.setNodeOrientation(NodeOrientation.RIGHT_TO_LEFT);
+        label.setAlignment(Pos.CENTER_RIGHT);
+        return label;
+    }
+
+    /** بيرجع وصف النظام كنص يلتف داخل عرض اللوحة من غير ما يتجاوزها. */
+    private VBox brandDescription() {
+        VBox description = new VBox(3);
+        description.setAlignment(Pos.CENTER_RIGHT);
+        description.getStyleClass().add("brand-description-block");
+        for (String line : new String[]{"نظام واحد لإدارة الجامعة والدراسة", "وخدمات الطلاب في كل يوم."}) {
+            description.getChildren().add(brandText(line, "brand-description"));
+        }
+        return description;
+    }
+
+    /** بيبني سطر التذييل من نصين منفصلين عشان اتجاه العربية ما يلخبطش الفاصل. */
+    private HBox brandFooter() {
+        Label footerBrand = new Label("UniSmart");
+        footerBrand.getStyleClass().add("brand-footer-brand");
+        Region dot = new Region();
+        dot.getStyleClass().add("brand-footer-dot");
+        Label footerText = brandText("إدارة جامعية أذكى", "brand-footer-text");
+        HBox footer = new HBox(9, footerBrand, dot, footerText);
+        footer.setAlignment(Pos.CENTER_RIGHT);
+        footer.getStyleClass().add("brand-footer");
+        return footer;
     }
 
     /** بيبني علامة الشعار داخل مربع زجاجي بسيط. */
@@ -108,7 +147,7 @@ public class LoginView {
 
     /** بيضيف ميزة قصيرة بأيقونتها للوحة البراندنج. */
     private HBox feature(String icon, String text) {
-        HBox feature = new HBox(10, UiIcon.create(icon, 18), new Label(text));
+        HBox feature = new HBox(10, UiIcon.create(icon, 18), brandText(text, "brand-feature-text"));
         feature.setAlignment(Pos.CENTER_RIGHT);
         feature.getStyleClass().add("brand-feature");
         return feature;
