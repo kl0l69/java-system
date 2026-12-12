@@ -108,11 +108,23 @@ mvn clean javafx:run
 
 في أول تشغيل يُنشأ مجلد `data` وملف `data/unismart.db`، وتُضاف الجداول والبيانات التجريبية. وإذا كان الملف موجودًا فبياناته تُحفظ ولا تُكرَّر البيانات التجريبية.
 
-لتوليد حزمة تشغيل على نظامك:
+### التشغيل على ويندوز بلا تثبيت Java
+
+نسخة جاهزة للتنزيل في صفحة الإصدارات: [UniSmart-Windows.zip](https://github.com/kl0l69/java-system/releases/download/v1.0.0/UniSmart-Windows.zip)
+
+1. فك ضغط الملف.
+2. شغّل `UniSmart.exe` من داخل المجلد.
+3. في أول تشغيل يُنشأ مجلد `data` وملف `data/unismart.db` تلقائيًا.
+
+الحزمة تحتوي على بيئة تشغيل Java مدمجة داخل مجلد `runtime`، فلا حاجة إلى تثبيت JDK على جهاز ويندوز. ولو منع نظام الحماية الملف التنفيذي، شغّل `run.bat` من نفس المجلد.
+
+لبناء الملف التنفيذي بنفسك:
 
 ```bash
-mvn clean package
+mvn -B -Pfat-jar -DskipTests clean package
 ```
+
+ينتج `target/unismart-win.jar` (ملف JAR واحد يضم JavaFX) و`target/UniSmart.exe`. تفاصيل البناء على ويندوز أو عبر GitHub Actions في `packaging/windows-exe.md`.
 
 ## حسابات التجربة
 

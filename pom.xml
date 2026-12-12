@@ -125,6 +125,46 @@
                             </execution>
                         </executions>
                     </plugin>
+                    <plugin>
+                        <groupId>com.akathist.maven.plugins.launch4j</groupId>
+                        <artifactId>launch4j-maven-plugin</artifactId>
+                        <version>2.5.0</version>
+                        <executions>
+                            <execution>
+                                <id>unismart-exe</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>launch4j</goal>
+                                </goals>
+                                <configuration>
+                                    <headerType>gui</headerType>
+                                    <outfile>target/UniSmart.exe</outfile>
+                                    <jar>target/unismart-${javafx.platform}.jar</jar>
+                                    <dontWrapJar>false</dontWrapJar>
+                                    <errTitle>UniSmart</errTitle>
+                                    <classPath>
+                                        <mainClass>com.unismart.app.Launcher</mainClass>
+                                    </classPath>
+                                    <jre>
+                                        <path>runtime</path>
+                                        <minVersion>17</minVersion>
+                                        <requiresJdk>false</requiresJdk>
+                                    </jre>
+                                    <versionInfo>
+                                        <fileVersion>1.0.0.0</fileVersion>
+                                        <txtFileVersion>1.0.0</txtFileVersion>
+                                        <fileDescription>UniSmart university management system</fileDescription>
+                                        <copyright>UniSmart</copyright>
+                                        <productVersion>1.0.0.0</productVersion>
+                                        <txtProductVersion>1.0.0</txtProductVersion>
+                                        <productName>UniSmart</productName>
+                                        <internalName>UniSmart</internalName>
+                                        <originalFilename>UniSmart.exe</originalFilename>
+                                    </versionInfo>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
                 </plugins>
             </build>
         </profile>
