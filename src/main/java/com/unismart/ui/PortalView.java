@@ -119,7 +119,7 @@ public class PortalView {
         layout.setNodeOrientation(NodeOrientation.RIGHT_TO_LEFT);
         layout.getStyleClass().add("student-portal");
         studentContent = new VBox(16);
-        studentContent.setPadding(new Insets(16, 16, 26, 16));
+        studentContent.setPadding(new Insets(16, 16, 44, 16));
         ScrollPane scroll = new ScrollPane(studentContent);
         scroll.setFitToWidth(true);
         scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
@@ -213,9 +213,10 @@ public class PortalView {
         Label welcome = new Label("مرحبًا بعودتك، " + user.displayName());
         welcome.getStyleClass().add("student-hero-title");
         welcome.setWrapText(true);
-        Label details = new Label(valueAt(data.profile(), 3, "برنامجك الدراسي")
-                + "  •  الفرقة " + valueAt(data.profile(), 4, "—"));
+        Label details = new Label(valueAt(data.profile(), 3, "برنامجك الدراسي"));
         details.getStyleClass().add("student-hero-detail");
+        Label level = new Label("الفرقة " + valueAt(data.profile(), 4, "—"));
+        level.getStyleClass().add("student-hero-detail");
         Label account = new Label("رقم الحساب: " + user.username());
         account.getStyleClass().add("student-hero-detail");
         Button courses = IconButton.create("مقرراتي", "book", "student-hero-action");
@@ -223,7 +224,7 @@ public class PortalView {
         Button schedule = IconButton.create("جدولي الدراسي", "calendar", "student-hero-action");
         schedule.setOnAction(event -> showStudentSection("schedule", data));
         HBox actions = new HBox(8, courses, schedule);
-        VBox hero = new VBox(8, eyebrow, welcome, details, account, actions);
+        VBox hero = new VBox(8, eyebrow, welcome, details, level, account, actions);
         hero.getStyleClass().add("student-hero");
         return hero;
     }
@@ -548,8 +549,14 @@ public class PortalView {
         welcome.setWrapText(true);
         String jobTitle = profile.length > 3 && !profile[3].isBlank() ? profile[3] : "موظف";
         String department = profile.length > 2 && !profile[2].isBlank() ? profile[2] : "—";
-        Label details = new Label(jobTitle + "  •  " + department);
-        details.getStyleClass().add("student-hero-detail");
+        Label jobLabel = new Label(jobTitle);
+        jobLabel.getStyleClass().add("student-hero-detail");
+        Label separator = new Label("•");
+        separator.getStyleClass().add("student-hero-detail");
+        Label departmentLabel = new Label(department);
+        departmentLabel.getStyleClass().add("student-hero-detail");
+        HBox details = new HBox(8, jobLabel, separator, departmentLabel);
+        details.setAlignment(Pos.CENTER_RIGHT);
         Button leave = IconButton.create("طلب إجازة", "request", "student-hero-action");
         leave.setOnAction(event -> addLeave());
         Button checkIn = IconButton.create("تسجيل حضور", "clock", "student-hero-action");
@@ -576,8 +583,9 @@ public class PortalView {
     }
 
     /** بيبني بطاقة بيانات شخصية بعناوين وقيم في صفوف مرتبة. */
-    private FlowPane profileCard(String[] values, List<String> labels) {
-        FlowPane grid = new FlowPane(12, 10);
+    private Parent profileCard(String[] values, List<String> labels) {
+        boolean singleRow = labels.size() <= 5;
+        javafx.scene.layout.Pane grid = singleRow ? new HBox(12) : new FlowPane(12, 10);
         grid.getStyleClass().add("profile-grid");
         if (values.length == 0) return grid;
         for (int index = 0; index < labels.size() && index < values.length; index++) {
@@ -589,8 +597,14 @@ public class PortalView {
             value.setWrapText(true);
             VBox cell = new VBox(4, caption, value);
             cell.getStyleClass().add("profile-cell");
-            cell.setMinWidth(190);
-            cell.setPrefWidth(210);
+            if (singleRow) {
+                cell.setMinWidth(150);
+                cell.setMaxWidth(Double.MAX_VALUE);
+                HBox.setHgrow(cell, Priority.ALWAYS);
+            } else {
+                cell.setMinWidth(190);
+                cell.setPrefWidth(210);
+            }
             grid.getChildren().add(cell);
         }
         return grid;

@@ -105,8 +105,8 @@ public class DashboardView {
         top.setAlignment(Pos.CENTER_RIGHT);
         VBox card = new VBox(10, top, number);
         card.getStyleClass().add("stat-card");
-        card.setMinWidth(170);
-        card.setPrefWidth(190);
+        card.setMinWidth(150);
+        card.setPrefWidth(176);
         return card;
     }
 

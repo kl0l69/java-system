@@ -94,7 +94,9 @@
 | --- | --- |
 | ![بوابة الطالب](docs/screenshots/06-student-portal.png) | ![الإعلانات](docs/screenshots/07-announcements.png) |
 
-![إدارة المستخدمين](docs/screenshots/08-users.png)
+| إدارة المستخدمين | الوضع الليلي |
+| --- | --- |
+| ![إدارة المستخدمين](docs/screenshots/08-users.png) | ![الوضع الليلي](docs/screenshots/09-dark-dashboard.png) |
 
 ## المتطلبات والتشغيل
 

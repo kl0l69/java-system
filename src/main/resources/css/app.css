@@ -21,6 +21,8 @@
     -fx-info-soft: #e8f2fc;
     -fx-font-family: "Noto Sans Arabic", "Segoe UI";
     -fx-font-size: 13px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
     -fx-base: -fx-surface;
     -fx-background-color: -fx-background;
     -fx-control-inner-background: -fx-surface;
@@ -333,8 +335,7 @@
 
 .navigation {
     -fx-background-color: -fx-surface;
-    -fx-border-color: transparent -fx-border transparent transparent;
-    -fx-border-width: 0 1px 0 0;
+    -fx-border-color: transparent;
     -fx-padding: 16px 12px;
 }
 
@@ -422,6 +423,9 @@
 
 .user-avatar {
     -fx-background-color: -fx-primary-soft;
+    -fx-border-color: -fx-primary;
+    -fx-border-width: 1px;
+    -fx-border-radius: 100px;
     -fx-background-radius: 100px;
     -fx-min-width: 38px;
     -fx-min-height: 38px;
@@ -432,12 +436,14 @@
 .user-avatar-text {
     -fx-text-fill: -fx-primary-strong;
     -fx-font-weight: 700;
-    -fx-font-size: 15px;
+    -fx-font-size: 17px;
+    -fx-alignment: center;
 }
 
 .navigation-scroll, .navigation-scroll > .viewport {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent;
+    -fx-background-color: -fx-surface;
+    -fx-border-color: transparent transparent transparent -fx-border;
+    -fx-border-width: 0 0 0 1px;
 }
 
 .navigation-scroll {
@@ -573,7 +579,7 @@
 .student-hero {
     -fx-background-color: linear-gradient(to bottom right, derive(-fx-secondary, -18%), -fx-secondary);
     -fx-background-radius: 18px;
-    -fx-padding: 22px;
+    -fx-padding: 18px 22px;
     -fx-effect: dropshadow(gaussian, rgba(20, 90, 83, 0.18), 18, 0.12, 0, 6);
 }
 
@@ -609,7 +615,7 @@
     -fx-background-radius: 14px;
     -fx-border-color: -fx-border;
     -fx-border-radius: 14px;
-    -fx-padding: 14px;
+    -fx-padding: 12px 14px;
     -fx-min-width: 145px;
     -fx-pref-width: 180px;
     -fx-effect: dropshadow(gaussian, rgba(34, 39, 78, 0.06), 12, 0.08, 0, 3);
@@ -1283,7 +1289,7 @@
 }
 
 .scroll-bar > .thumb {
-    -fx-background-color: derive(-fx-muted, 45%);
+    -fx-background-color: derive(-fx-muted, 25%);
     -fx-background-radius: 8px;
 }
 

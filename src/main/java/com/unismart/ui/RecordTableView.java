@@ -27,9 +27,11 @@ import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
@@ -86,18 +88,16 @@ public class RecordTableView {
         Button addButton = actionButton("إضافة", "add", this::addRecord);
         Button editButton = actionButton("تعديل", "edit", this::editRecord);
         Button deleteButton = actionButton("مسح", "delete", this::deleteRecord);
-        Button exportButton = IconButton.create("تصدير CSV", "export", "secondary-button");
+        Button exportButton = IconButton.create("", "export", "icon-button");
+        exportButton.setTooltip(new Tooltip("تصدير CSV"));
         exportButton.setOnAction(event -> exportRows());
-        Button refreshButton = IconButton.create("تحديث", "refresh", "secondary-button");
+        Button refreshButton = IconButton.create("", "refresh", "icon-button");
+        refreshButton.setTooltip(new Tooltip("تحديث"));
         refreshButton.setOnAction(event -> refreshRows());
-        FlowPane actions = new FlowPane(8, 8, searchField, searchButton, addButton, editButton,
-                deleteButton, exportButton, refreshButton);
-        actions.setAlignment(javafx.geometry.Pos.CENTER_RIGHT);
         countLabel.getStyleClass().add("count-chip");
-        Region spacer = new Region();
-        HBox.setHgrow(spacer, Priority.ALWAYS);
-        HBox bar = new HBox(10, countLabel, spacer, actions);
-        bar.setAlignment(javafx.geometry.Pos.CENTER);
+        FlowPane bar = new FlowPane(8, 8, countLabel, searchField, searchButton, addButton,
+                editButton, deleteButton, exportButton, refreshButton);
+        bar.setAlignment(javafx.geometry.Pos.CENTER_RIGHT);
         bar.getStyleClass().add("table-toolbar");
         VBox toolbar = new VBox(bar);
         toolbar.setPadding(new Insets(0, 0, 12, 0));
@@ -138,6 +138,9 @@ public class RecordTableView {
         TableColumn<TableRecord, String> idColumn = new TableColumn<>("رقم");
         idColumn.setCellValueFactory(cell ->
                 new ReadOnlyStringWrapper(Long.toString(cell.getValue().id())));
+        idColumn.setMinWidth(70);
+        idColumn.setPrefWidth(70);
+        idColumn.setMaxWidth(90);
         table.getColumns().add(idColumn);
         for (RecordField field : module.displayFields()) addColumn(field);
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
@@ -150,7 +153,30 @@ public class RecordTableView {
         column.setCellValueFactory(cell ->
                 new ReadOnlyStringWrapper(cell.getValue().value(key)));
         column.setComparator((left, right) -> compareValues(field.type(), left, right));
+        column.setMinWidth(minimumWidthFor(field));
+        column.setPrefWidth(minimumWidthFor(field));
+        column.setCellFactory(cell -> new TableCell<>() {
+            @Override
+            protected void updateItem(String value, boolean empty) {
+                super.updateItem(value, empty);
+                if (empty || value == null || value.isBlank()) {
+                    setText(null);
+                    setTooltip(null);
+                    return;
+                }
+                setText(value);
+                setTooltip(value.length() > 24 ? new Tooltip(value) : null);
+            }
+        });
         table.getColumns().add(column);
+    }
+
+    /** بيحدد أقل عرض للعمود بحيث عنوانه العربي يظهر كامل من غير قطع. */
+    private double minimumWidthFor(RecordField field) {
+        String label = field.label();
+        double text = label == null ? 0 : label.codePointCount(0, label.length()) * 8.6;
+        if (isNumericType(field.type())) return Math.max(78, Math.min(150, text + 24));
+        return Math.max(96, Math.min(240, text + 34));
     }
 
     /** بيقارن الأرقام كأرقام والتواريخ النصية بصيغة ISO ترتيبًا زمنيًا. */

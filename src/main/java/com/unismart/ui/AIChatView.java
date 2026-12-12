@@ -74,8 +74,8 @@ public class AIChatView {
         Label subtitle = new Label("اسأل عن خدمات الجامعة أو بيانات حسابك المسموح بها.");
         subtitle.getStyleClass().add("muted-text");
         status.setText(aiService.isOnlineConfigured()
-                ? "خدمة AI مفعّلة • الإجابة حسب صلاحياتك"
-                : "وضع محلي • قاعدة المعرفة والبيانات المسموح بها");
+                ? "خدمة AI مفعّلة  •  الإجابة حسب صلاحياتك"
+                : "وضع محلي  •  قاعدة المعرفة والبيانات المسموح بها");
         status.getStyleClass().addAll("assistant-status", "muted-text");
 
         clearButton = new Button("محادثة جديدة");
@@ -151,7 +151,6 @@ public class AIChatView {
     private void addMessage(String sender, String text, String kind) {
         Label content = new Label(text);
         content.setWrapText(true);
-        content.setMaxWidth(620);
         content.getStyleClass().add("chat-message-content");
 
         Label author = new Label(sender);
@@ -164,7 +163,9 @@ public class AIChatView {
         VBox bubble = new VBox(6, metadata, content);
         bubble.getStyleClass().addAll("chat-bubble", "assistant".equals(kind)
                 ? "chat-assistant" : "chat-user");
-        bubble.setMaxWidth(660);
+        bubble.maxWidthProperty().bind(javafx.beans.binding.Bindings.createDoubleBinding(
+                () -> Math.max(300, scroll.getWidth() - 96), scroll.widthProperty()));
+        content.maxWidthProperty().bind(bubble.maxWidthProperty().subtract(40));
         HBox row = new HBox(bubble);
         row.setMaxWidth(Double.MAX_VALUE);
         row.setAlignment("assistant".equals(kind) ? Pos.CENTER_LEFT : Pos.CENTER_RIGHT);
@@ -210,8 +211,8 @@ public class AIChatView {
         busy = false;
         setControlsDisabled(false);
         status.setText(aiService.isOnlineConfigured()
-                ? "خدمة AI مفعّلة • الإجابة حسب صلاحياتك"
-                : "وضع محلي • قاعدة المعرفة والبيانات المسموح بها");
+                ? "خدمة AI مفعّلة  •  الإجابة حسب صلاحياتك"
+                : "وضع محلي  •  قاعدة المعرفة والبيانات المسموح بها");
     }
 
     /** بيضيف رسالة انتظار منفصلة عشان تتشال عند وصول الرد. */
