@@ -155,7 +155,7 @@ public class LoginView {
 
     /** بيبني كارت الدخول والحقول واختيار الدور. */
     private VBox createLoginPanel() {
-        VBox card = new VBox(15);
+        VBox card = new VBox(11);
         card.setAlignment(Pos.CENTER_RIGHT);
         card.setMaxWidth(560);
         card.setPadding(new Insets(30));
@@ -315,12 +315,18 @@ public class LoginView {
         return label;
     }
 
-    /** بيعرض تلميح الحسابات التجريبية داخل صندوق معلومة هادي. */
-    private Label demoHint() {
-        Label hint = new Label("للتجربة: admin / admin123، وباقي الحسابات كلمة مرورها 1234");
-        hint.getStyleClass().addAll("muted-text", "login-hint");
-        hint.setWrapText(true);
-        return hint;
+    /** بيعرض بيانات الدخول التجريبية في صندوق مرتب: عنوان، ثم بيانات الحساب في سطر مستقل. */
+    private javafx.scene.layout.VBox demoHint() {
+        Label caption = new Label("بيانات الدخول التجريبية");
+        caption.getStyleClass().add("login-hint-caption");
+        Label credentials = new Label("admin / admin123");
+        credentials.setNodeOrientation(javafx.geometry.NodeOrientation.LEFT_TO_RIGHT);
+        credentials.getStyleClass().add("login-hint-credentials");
+        Label others = new Label("باقي الحسابات كلمة المرور: 1234");
+        others.getStyleClass().add("login-hint");
+        javafx.scene.layout.VBox box = new javafx.scene.layout.VBox(3, caption, credentials, others);
+        box.getStyleClass().add("login-hint-box");
+        return box;
     }
 
     /** بيشغل المصادقة بالدور المختار ويعرض الرفض أسفل النموذج. */

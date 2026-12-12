@@ -31,6 +31,8 @@ import javafx.scene.layout.VBox;
 /** لوحة رئيسية بتعرض أرقام سريعة وتوزيع الطلاب على الأقسام وآخر الإعلانات. */
 public class DashboardView {
     private static final Logger LOGGER = Logger.getLogger(DashboardView.class.getName());
+    private static final DateTimeFormatter STAMP =
+            DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.forLanguageTag("ar-EG-u-nu-latn"));
     private static final DateTimeFormatter TODAY =
             DateTimeFormatter.ofPattern("EEEE d MMMM yyyy", Locale.forLanguageTag("ar-EG-u-nu-latn"));
     private final Database database;
@@ -165,6 +167,7 @@ public class DashboardView {
             name.setAlignment(Pos.CENTER_RIGHT);
             ProgressBar bar = new ProgressBar(max == 0 ? 0 : (double) value / max);
             bar.getStyleClass().add("chart-bar");
+            if (value == 0) bar.getStyleClass().add("chart-bar-empty");
             bar.setMaxWidth(Double.MAX_VALUE);
             HBox.setHgrow(bar, Priority.ALWAYS);
             Label amount = new Label(Integer.toString(value));
@@ -198,7 +201,7 @@ public class DashboardView {
                     Label body = new Label(result.getString(2));
                     body.getStyleClass().add("announcement-body");
                     body.setWrapText(true);
-                    Label date = new Label(result.getString(3));
+                    Label date = new Label(formatStamp(result.getString(3)));
                     date.getStyleClass().add("announcement-date");
                     date.setNodeOrientation(NodeOrientation.LEFT_TO_RIGHT);
                     VBox item = new VBox(5, title, body, date);
@@ -216,6 +219,22 @@ public class DashboardView {
             list.getChildren().add(empty);
         }
         return list;
+    }
+
+    /** بيحول ختم الوقت المخزن في قاعدة البيانات لتاريخ مقروء، وبيرجع النص كما هو لو مش معروف شكله. */
+    private String formatStamp(String stored) {
+        if (stored == null || stored.isBlank()) return "";
+        String value = stored.trim();
+        for (String pattern : new String[]{"yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd'T'HH:mm:ss"}) {
+            try {
+                java.time.LocalDateTime stamp = java.time.LocalDateTime.parse(value,
+                        DateTimeFormatter.ofPattern(pattern));
+                return STAMP.format(stamp);
+            } catch (java.time.format.DateTimeParseException ignored) {
+                // بنجرب الشكل اللي بعده
+            }
+        }
+        return value;
     }
 
     /** بيقرأ أعداد الطلاب حسب الأقسام مرتبة تنازليًا. */

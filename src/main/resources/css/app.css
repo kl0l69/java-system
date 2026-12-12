@@ -217,7 +217,7 @@
     -fx-border-color: -fx-border;
     -fx-border-radius: 18px;
     -fx-effect: dropshadow(gaussian, rgba(34, 39, 78, 0.10), 24, 0.12, 0, 8);
-    -fx-padding: 30px;
+    -fx-padding: 26px;
 }
 
 .login-heading {
@@ -291,12 +291,27 @@
     -fx-font-size: 14px;
 }
 
-.login-hint {
+.login-hint-box {
     -fx-background-color: -fx-info-soft;
     -fx-background-radius: 9px;
-    -fx-padding: 10px;
+    -fx-padding: 10px 12px;
+}
+
+.login-hint {
     -fx-text-fill: -fx-info;
     -fx-font-size: 11px;
+}
+
+.login-hint-caption {
+    -fx-text-fill: -fx-info;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+}
+
+.login-hint-credentials {
+    -fx-text-fill: -fx-info;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
 }
 
 .stat-card, .announcement-card, .chat-bubble {
@@ -1151,6 +1166,8 @@
 }
 
 .chart-bar {
+    -fx-accent: transparent;
+    -fx-box-border: transparent;
     -fx-pref-height: 9px;
     -fx-min-height: 9px;
     -fx-max-height: 9px;
@@ -1160,6 +1177,8 @@
     -fx-background-color: -fx-primary-soft;
     -fx-background-radius: 8px;
     -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
 }
 
 .chart-bar > .bar {
@@ -1303,6 +1322,14 @@
 
 .dark-theme .panel-card, .dark-theme .profile-cell {
     -fx-background-color: -fx-surface;
+}
+
+.chart-bar-empty > .bar {
+    -fx-background-color: transparent;
+}
+
+.chart-bar-empty > .track {
+    -fx-background-color: derive(-fx-border, -10%);
 }
 
 .dark-theme .chart-bar > .track {
